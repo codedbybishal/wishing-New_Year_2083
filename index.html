@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2083 🎉</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+    overflow: hidden;
+}
+
+/* floating particles */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: url('https://i.ibb.co/7QpKsCX/particles.png');
+    animation: move 60s linear infinite;
+    opacity: 0.2;
+}
+
+@keyframes move {
+    from { transform: translate(0,0); }
+    to { transform: translate(-500px,-500px); }
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    width: 90%;
+    max-width: 350px;
+    transform: perspective(1000px) rotateX(8deg);
+}
+
+h1 {
+    font-size: 22px;
+}
+
+button {
+    margin: 8px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(45deg,#ff416c,#ff4b2b);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #00ffcc;
+    text-shadow: 0 0 10px #00ffcc;
+    min-height: 50px;
+}
+
+/* typing animation */
+.typing {
+    border-right: 2px solid #00ffcc;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎉 Happy New Year 2083 🎉</h1>
+    <p>Please !!! Tap below 👇</p>
+
+    <button onclick="start()">Start</button>
+
+    <div id="options" style="display:none;">
+        <p>🙏 Hello Namaste !!! , may i know who are you to Bishal (Bholu) ?</p>
+
+        <button onclick="showMessage('uncle')">Uncle</button>
+        <button onclick="showMessage('aunty')">Aunty</button>
+        <button onclick="showMessage('friend')">Friend</button>
+        <button onclick="showMessage('father')">Father</button>
+        <button onclick="showMessage('mother')">Mother</button>
+        <button onclick="showMessage('Brother')">Brother</button>
+        <button onclick="showMessage('Sister')">Sister</button>
+        <button onclick="showMessage('fuwa')">Fuwa</button>
+        
+    </div>
+
+    <div class="message" id="output"></div>
+</div>
+
+<script>
+function start() {
+    document.getElementById("options").style.display = "block";
+}
+
+function typeEffect(text) {
+    let i = 0;
+    let speed = 40;
+    let output = document.getElementById("output");
+    output.innerHTML = "";
+    
+    function typing() {
+        if (i < text.length) {
+            output.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+function showMessage(relation) {
+    let message = "";
+
+    if (relation === "uncle") {
+        message = "🙏 Happy New Year 2083 to my lovely Uncle! Wishing you good health & happiness!";
+    }
+    else if (relation === "aunty") {
+        message = "🌸 Happy New Year to my preety Aunty! Stay blessed always!";
+    }
+    else if (relation === "friend") {
+        message = "😎 Happy New Year Bro! Let's make this year awesome!";
+    }
+    else if (relation === "father") {
+        message = "❤️ Happy New Year 2083 Papa! Thank you for your endless love, support, and sacrifices. You are my hero always. Wishing you good health, happiness, and long life 🙏✨";
+    }
+    else if (relation === "mother") {
+        message = "💖 Happy New Year Mummy! You are my heart and my strength. Love you always 😘 ";
+    }
+else if (relation === "Brother") {
+message="😎 Happy New Year 2083 Brother! May this year bring you success, strength, and endless happiness. Proud to have you always! 💙🚀";
+}
+else if (relation === "Sister") {
+message="🌸 Happy New Year 2083 Sister! May your life be filled with joy, love, and beautiful moments. Stay खुशि always! 💖✨";
+}
+else if (relation === "fuwa") {
+    message = "🌸 Happy New Year 2083 Fuwa! Wishing you lots of happiness, good health and blessings always 💖";
+}
+
+    typeEffect(message);
+}
+</script>
+
+</body>
+</html>
